@@ -1,0 +1,234 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000000;
+  color: #ff3344;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #000000;
+  touch-action: none;
+}
+
+#ui { position: fixed; inset: 0; pointer-events: none; }
+
+.hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) calc(env(safe-area-inset-right, 0px) + 14px) 0 calc(env(safe-area-inset-left, 0px) + 14px);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px #ff0033, 0 0 14px #ff0033;
+  color: #ff5566;
+  z-index: 2;
+}
+
+.hud.hidden { display: none; }
+
+.overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.82);
+  pointer-events: auto;
+  z-index: 3;
+  text-align: center;
+}
+
+.overlay.hidden { display: none; }
+
+.panel {
+  border: 1px solid rgba(255, 0, 51, 0.55);
+  border-radius: 12px;
+  padding: 26px 22px;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 0 24px rgba(255, 0, 51, 0.35), inset 0 0 18px rgba(255, 0, 51, 0.12);
+  background: rgba(8, 0, 2, 0.92);
+}
+
+h1 {
+  font-size: 30px;
+  letter-spacing: 4px;
+  margin-bottom: 14px;
+  color: #ff2233;
+  text-shadow: 0 0 10px #ff0033, 0 0 22px #ff0033;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ff8895;
+  margin-bottom: 20px;
+}
+
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid #ff2244;
+  background: #140005;
+  color: #ff3355;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  padding: 14px 30px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(255, 0, 51, 0.4);
+  touch-action: manipulation;
+}
+
+button:active { background: #330010; }
+
+/* --- Sanal analog joystick (sol alt, güvenli alan) --- */
+.joystick {
+  position: absolute;
+  /* Orta aşağı (Android Chrome); safe-area; sol-alt değil. */
+  left: 50%;
+  right: auto;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+  transform: translateX(-50%);
+  width: 130px;
+  height: 130px;
+  pointer-events: auto;
+  touch-action: none;
+  z-index: 4;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.joystick.hidden { display: none; }
+
+.joystick-base {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(255, 0, 51, 0.10);
+  border: 1px solid rgba(255, 0, 51, 0.45);
+  box-shadow: 0 0 14px rgba(255, 0, 51, 0.25), inset 0 0 12px rgba(255, 0, 51, 0.15);
+  touch-action: none;
+}
+
+.joystick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  margin-top: -28px;
+  border-radius: 50%;
+  background: rgba(255, 34, 68, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 12px #ff0033;
+  pointer-events: none;
+  transform: translate(0px, 0px);
+  will-change: transform;
+}
+
+/* Dikey/yatay: joystick güvenli alanda kalır; oyun alanı kaydırılmaz. */
+@media (orientation: landscape) {
+  .joystick { width: 116px; height: 116px; }
+  .joystick-knob { width: 50px; height: 50px; margin-left: -25px; margin-top: -25px; }
+}
+
+/* --- Absürt hasar efektleri (küçük, oyun alanını/joystick'i kapatmaz) --- */
+.fx-layer {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.fx-img {
+  position: absolute;
+  left: 0; top: 0;
+  width: 96px; height: 96px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation-name: fx-pop;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+  transform-origin: center;
+}
+
+@keyframes fx-pop {
+  0%   { opacity: 0;    transform: scale(0.2) rotate(-8deg); }
+  25%  { opacity: 1;    transform: scale(1.12) rotate(2deg); }
+  70%  { opacity: 1;    transform: scale(1) rotate(0deg); }
+  100% { opacity: 0;    transform: scale(0.4) rotate(6deg); }
+}
+
+/* --- Kazanma ekranı: altın kupa + mermi, pop animasyonu, mobil ortalı --- */
+.win-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 4px auto 14px;
+  max-width: 100%;
+  width: 100%;
+  pointer-events: none;
+}
+.win-art.hidden { display: none; }
+
+.win-trophy {
+  width: min(34vw, 128px);
+  height: min(34vw, 128px);
+  max-width: 45%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255, 204, 51, 0.6));
+  animation: win-pop 0.6s ease-out both;
+  transform-origin: center;
+}
+
+.win-bullet {
+  width: min(18vw, 72px);
+  height: min(18vw, 72px);
+  max-width: 28%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 8px rgba(255, 0, 51, 0.6));
+  animation: win-pop 0.6s ease-out both;
+  animation-delay: 0.08s;
+  transform-origin: center;
+}
+
+@keyframes win-pop {
+  0%   { opacity: 0;    transform: scale(0.2) rotate(-8deg); }
+  60%  { opacity: 1;    transform: scale(1.15) rotate(3deg); }
+  100% { opacity: 1;    transform: scale(1) rotate(0deg); }
+}
+
+/* KAZANDIN! belirgin */
+#title.win-title {
+  color: #ffd24a;
+  font-size: clamp(26px, 9vw, 40px);
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px rgba(255, 204, 51, 0.75), 0 0 24px rgba(255, 204, 51, 0.45);
+  animation: win-pop 0.55s ease-out both;
+}
+
+/* Mobil: taşma yok; orta dengeli; safe-area */
+@media (max-width: 420px) {
+  .win-art { gap: 8px; margin-bottom: 12px; }
+  .win-trophy { width: min(30vw, 108px); height: min(30vw, 108px); }
+  .win-bullet { width: min(16vw, 60px); height: min(16vw, 60px); }
+}

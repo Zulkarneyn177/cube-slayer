@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Altın kupa (yerel; harici internet yok) -->
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="0.45" stop-color="#ffd24a"/>
+      <stop offset="1" stop-color="#e0a020"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#ffcc33" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+  <g filter="url(#glow)" fill="url(#gold)" stroke="#c89018" stroke-width="2" stroke-linejoin="round">
+    <!-- kulplar -->
+    <path d="M14 30 h8 a14 14 0 0 0 14 14 v-6 a8 8 0 0 1 -8 -8 h-14 z" fill="url(#gold)"/>
+    <path d="M86 30 h-8 a14 14 0 0 1 -14 14 v-6 a8 8 0 0 0 8 -8 h14 z" fill="url(#gold)"/>
+    <!-- kase -->
+    <path d="M22 24 h56 l-4 24 a24 24 0 0 1 -24 18 a24 24 0 0 1 -24 -18 z" fill="url(#gold)"/>
+    <!-- sap -->
+    <rect x="46" y="58" width="8" height="16" fill="url(#gold)"/>
+    <!-- taban -->
+    <rect x="34" y="74" width="32" height="8" rx="2" fill="url(#gold)"/>
+    <rect x="30" y="82" width="40" height="7" rx="2" fill="url(#gold)"/>
+  </g>
+  <!-- ışıltı -->
+  <path d="M50 14 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z" fill="#fff8d6" stroke="none"/>
+  <path d="M70 20 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 z" fill="#fff3b0" stroke="none"/>
+</svg>

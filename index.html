@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Cube Slayer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="ui">
+    <div id="hud" class="hud hidden">
+      <span id="hp">HP 450</span>
+      <span id="timer">60.0</span>
+    </div>
+
+    <div id="overlay" class="overlay">
+      <div class="panel">
+        <h1 id="title">CUBE SLAYER</h1>
+        <div id="winArt" class="win-art hidden" aria-hidden="true">
+          <img class="win-trophy" src="assets/trophy.svg" alt="" draggable="false">
+          <img class="win-bullet" src="assets/bullet.png" alt="" draggable="false">
+        </div>
+        <p id="message">Sol alttaki joystick ile küpü hareket ettir. Kırmızı mermilerden kaç. 1.5 dakika (90 saniye) hayatta kal.</p>
+        <button id="actionBtn" type="button">BAŞLA</button>
+      </div>
+    </div>
+
+    <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+
+    <div id="joystick" class="joystick hidden" aria-hidden="true">
+      <div id="joystickBase" class="joystick-base">
+        <div id="joystickKnob" class="joystick-knob"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="fx.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
